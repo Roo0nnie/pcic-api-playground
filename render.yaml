@@ -53,24 +53,12 @@ services:
       - key: APP_WEB_URL
         sync: false
 
-      # Mail. Production refuses to start without SMTP_HOST, unless email
-      # verification is turned off and the mailer is not needed.
-      - key: SMTP_HOST
-        sync: false
-      - key: SMTP_PORT
-        value: "587"
-      - key: SMTP_SECURE
-        value: "false"
-      - key: SMTP_USER
-        sync: false
-      - key: SMTP_PASS
-        sync: false
-      - key: MAIL_FROM
-        sync: false
+      # Mail is not used. With verification off the backend boots without
+      # SMTP_HOST; set SMTP_* and flip these to true to enable verification.
       - key: EMAIL_VERIFICATION_ENABLED
-        value: "true"
+        value: "false"
       - key: EMAIL_VERIFICATION_REQUIRED
-        value: "true"
+        value: "false"
 
       # Optional: Google OAuth, Redis, API docs
       - key: GOOGLE_CLIENT_ID

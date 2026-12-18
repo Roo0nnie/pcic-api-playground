@@ -141,16 +141,6 @@ function resolveAuthBaseURL(): string | { allowedHosts: string[]; fallback?: str
 export function createAuth() {
 	const db = createDBClient()
 
-	// The mail transport throws in production when SMTP_HOST is unset, rather than
-	// falling back to a transport that prints reset links and delivers nothing.
-	const transporter = createTransport({
-		smtpHost: authEnv.SMTP_HOST,
-		smtpPort: authEnv.SMTP_PORT,
-		smtpUser: authEnv.SMTP_USER,
-		smtpPass: authEnv.SMTP_PASS,
-		smtpSecure: authEnv.SMTP_SECURE,
-		nodeEnv: process.env.NODE_ENV,
-	})
 	const mailFrom = authEnv.MAIL_FROM
 	const appWebUrl = authEnv.APP_WEB_URL
 	const verificationRequired = authEnv.EMAIL_VERIFICATION_REQUIRED
@@ -159,6 +149,20 @@ export function createAuth() {
 	// flags are made coherent here rather than left to trip an operator: if
 	// verification is required, sending is on.
 	const verificationEnabled = authEnv.EMAIL_VERIFICATION_ENABLED || verificationRequired
+
+	// The mail transport throws in production when SMTP_HOST is unset, rather than
+	// falling back to a transport that prints reset links and delivers nothing.
+	// That guard only applies while verification is on: with verification off a
+	// deployment can run without mail (password-reset mail is then not delivered).
+	const transporter = createTransport({
+		smtpHost: authEnv.SMTP_HOST,
+		smtpPort: authEnv.SMTP_PORT,
+		smtpUser: authEnv.SMTP_USER,
+		smtpPass: authEnv.SMTP_PASS,
+		smtpSecure: authEnv.SMTP_SECURE,
+		nodeEnv: process.env.NODE_ENV,
+		requireSmtp: verificationEnabled,
+	})
 
 	return betterAuth({
 		// Failed queries leave the adapter without their bound values.

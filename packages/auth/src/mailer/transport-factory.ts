@@ -12,6 +12,12 @@ export type MailTransportOptions = {
 	smtpSecure?: boolean
 	/** Process environment name. Production refuses the dev fallback. */
 	nodeEnv?: string
+	/**
+	 * Whether production must have a real SMTP host. Defaults to true. Set to
+	 * false only when no flow depends on delivered mail (email verification
+	 * disabled); outgoing mail is then serialized and dropped, not sent.
+	 */
+	requireSmtp?: boolean
 }
 
 /**
@@ -60,7 +66,7 @@ export function createTransport(opts: MailTransportOptions): Transporter {
 		})
 	}
 
-	if (opts.nodeEnv === "production") {
+	if (opts.nodeEnv === "production" && opts.requireSmtp !== false) {
 		throw new MissingSmtpConfigError()
 	}
 
