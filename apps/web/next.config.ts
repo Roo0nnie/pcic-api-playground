@@ -86,6 +86,21 @@ const config: NextConfig = {
 			: {},
 
 	/**
+	 * Same-origin proxy to the backend, for deployments where the web app and the
+	 * API sit on different hosts (e.g. Vercel + Render).
+	 *
+	 * The session cookie is SameSite=Lax and host-only, so it only works when the
+	 * browser talks to a single origin. Proxying `/api/*` here makes the browser
+	 * call this app's own origin, and the cookie is stored on it. Unset by
+	 * default: local dev and the nginx single-domain topology need no rewrite.
+	 */
+	async rewrites() {
+		const backend = process.env.BACKEND_PROXY_URL?.replace(/\/$/, "")
+		if (!backend) return []
+		return [{ source: "/api/:path*", destination: `${backend}/api/:path*` }]
+	},
+
+	/**
 	 * Browser-level defences for every HTML response.
 	 *
 	 * Next.js owns the page CSP because it is the only layer that knows what
