@@ -62,8 +62,8 @@ describe("GET /api/v1/example/feature-preview", () => {
 		expect(isEnabled).not.toHaveBeenCalled()
 	})
 
-	it("leaves the anonymous todos example untouched", async () => {
-		const response = await request(app.getHttpServer()).get("/api/v1/example/todos")
+	it("leaves the anonymous health route untouched", async () => {
+		const response = await request(app.getHttpServer()).get("/api/v1/health")
 
 		expect(response.status).toBe(200)
 	})

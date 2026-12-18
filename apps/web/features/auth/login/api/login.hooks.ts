@@ -57,7 +57,7 @@ export function useLoginMutation() {
 		},
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: sessionKeys.all })
-			router.push("/")
+			router.push("/api-workbench")
 			router.refresh()
 		},
 	})

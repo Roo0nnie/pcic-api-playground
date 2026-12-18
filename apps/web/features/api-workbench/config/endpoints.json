@@ -1,0 +1,3746 @@
+[
+	{
+		"id": "generate_token",
+		"method": "GET",
+		"path": "/generate_token",
+		"category": "1. Authentication",
+		"summary": "Generates an access token (and refresh token). No request body. Not protected by the API key or the bearer token.",
+		"fields": [],
+		"auth": "none"
+	},
+	{
+		"id": "refresh_token",
+		"method": "POST",
+		"path": "/refresh_token",
+		"category": "1. Authentication",
+		"summary": "Refreshes the JWT access token. Requires the `x-api-key` header, but no bearer token. If this path returns 404, the API also accepts `POST /api/refresh_token`.",
+		"fields": [
+			{
+				"name": "refresh_token",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "REFRESH-TOKEN"
+			}
+		],
+		"auth": "api-key"
+	},
+	{
+		"id": "get_pabs_farmersID",
+		"method": "POST",
+		"path": "/api/get_pabs_farmersID",
+		"category": "Farmers",
+		"summary": "get PABSFarmers ID",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "FirstName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "SurName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "BirthDate",
+				"type": "date",
+				"required": false,
+				"nullable": true,
+				"example": "1990-01-15"
+			},
+			{
+				"name": "RSBSANo",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "NCFRSNo",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			}
+		]
+	},
+	{
+		"id": "get_pabs_farmers_detail",
+		"method": "POST",
+		"path": "/api/get_pabs_farmers_detail",
+		"category": "Farmers",
+		"summary": "get PABSFarmers Detail",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "FarmersID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 12345
+			}
+		]
+	},
+	{
+		"id": "get_pabs_farmers_rejection_details",
+		"method": "POST",
+		"path": "/api/get_pabs_farmers_rejection_details",
+		"category": "Farmers",
+		"summary": "get PABSFarmers Rejection Details",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "UID",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": "UID-001"
+			}
+		]
+	},
+	{
+		"id": "send_farmer_details_to_onprem",
+		"method": "POST",
+		"path": "/api/send_farmer_details_to_onprem",
+		"category": "Farmers",
+		"summary": "send Farmer Details To On Prem",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "Username",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "juan.delacruz"
+			},
+			{
+				"name": "SurName",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "FirstName",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "MiddleName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "Street",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "Barangay",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "Municipality",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "Province",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "DtBirth",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "1990-01-15"
+			},
+			{
+				"name": "Gender",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "CivilStatus",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "Spouse",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "PrimaryBeneficiary",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "Mobile",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": "09123456789"
+			},
+			{
+				"name": "Email",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "TribeID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			},
+			{
+				"name": "PWDID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			},
+			{
+				"name": "PWDIDNo",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "UID",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "UID-001"
+			},
+			{
+				"name": "SecondaryBeneficiary",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "IDImageLink",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "https://example.com/image.png"
+			},
+			{
+				"name": "SelfieImageLink",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "https://example.com/image.png"
+			}
+		]
+	},
+	{
+		"id": "update_farmers_detail",
+		"method": "POST",
+		"path": "/api/update_farmers_detail",
+		"category": "Farmers",
+		"summary": "update Farmers Detail",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "FarmersID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 12345
+			},
+			{
+				"name": "PaymentMethodID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 1
+			},
+			{
+				"name": "Mobile",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": "09123456789"
+			}
+		]
+	},
+	{
+		"id": "get_pabs_farm",
+		"method": "POST",
+		"path": "/api/get_pabs_farm",
+		"category": "Farms",
+		"summary": "get PABSFarms",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "FarmersID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 12345
+			},
+			{
+				"name": "RSBSANo",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			}
+		]
+	},
+	{
+		"id": "get_pabs_farm_detail",
+		"method": "POST",
+		"path": "/api/get_pabs_farm_detail",
+		"category": "Farms",
+		"summary": "get PABSFarms Detail",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "FarmID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 111
+			}
+		]
+	},
+	{
+		"id": "send_farm_details_to_onprem",
+		"method": "POST",
+		"path": "/api/send_farm_details_to_onprem",
+		"category": "Farms",
+		"summary": "send Farm Details To On Prem",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "FarmersID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 12345
+			},
+			{
+				"name": "Sitio",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "Barangay",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "Municipality",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "Province",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "North",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "East",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "West",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "South",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "FarmArea",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 100
+			},
+			{
+				"name": "LandCategory",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "SoilType",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "Topography",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "IrrigationType",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "TenurialStatus",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "GeorefID",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": "R03-54-18-012-000077"
+			},
+			{
+				"name": "UID",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "UID-001"
+			}
+		]
+	},
+	{
+		"id": "send_application_to_onprem_rccr",
+		"method": "POST",
+		"path": "/api/send_application_to_onprem_rccr",
+		"category": "Application Rice and Corn",
+		"summary": "send Application To On Prem RCCR",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "LineCode",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "RC"
+			},
+			{
+				"name": "FarmersID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 12345
+			},
+			{
+				"name": "FarmID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 111
+			},
+			{
+				"name": "AreaInsured",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 100
+			},
+			{
+				"name": "VarietyID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 1
+			},
+			{
+				"name": "TypeOfPlanting",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 0
+			},
+			{
+				"name": "DateOfSowing",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "AmountOfCover",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 100
+			},
+			{
+				"name": "IsFree",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 1
+			},
+			{
+				"name": "UID",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "UID-001"
+			},
+			{
+				"name": "AppType",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": "New"
+			},
+			{
+				"name": "FarmerCategory",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": "Self-Financed"
+			},
+			{
+				"name": "DesiredAC",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "IsDPConsent",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			},
+			{
+				"name": "PaymentMethod",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			},
+			{
+				"name": "GCashNumber",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 0
+			},
+			{
+				"name": "CropType",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "Premium",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 100
+			},
+			{
+				"name": "SignatureImageLink",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": "https://example.com/image.png"
+			},
+			{
+				"name": "DocIFPB",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "North",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "South",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "East",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "West",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "PrimBenFirstName",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "PrimBenMiddleName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "PrimBenLastName",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "PrimBenSuffix",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "PrimBenRelationship",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "PrimBenBirthday",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "1990-01-15"
+			},
+			{
+				"name": "GuardFirstName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "GuardMiddleName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "GuardLastName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "GuardSuffix",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "GuardRelationship",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "GuardBirthday",
+				"type": "date",
+				"required": false,
+				"nullable": true,
+				"example": "1990-01-15"
+			}
+		]
+	},
+	{
+		"id": "get_applications_rccr",
+		"method": "POST",
+		"path": "/api/get_applications_rccr",
+		"category": "Application Rice and Corn",
+		"summary": "get Applications RCCR",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "LineCode",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "RC"
+			},
+			{
+				"name": "FarmersID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 12345
+			}
+		]
+	},
+	{
+		"id": "get_application_rccr_by_uid",
+		"method": "POST",
+		"path": "/api/get_application_rccr_by_uid",
+		"category": "Application Rice and Corn",
+		"summary": "get Applications RCCRBy UID",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "LineCode",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "RC"
+			},
+			{
+				"name": "UID",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "UID-001"
+			}
+		]
+	},
+	{
+		"id": "send_claim_to_onprem_rccr",
+		"method": "POST",
+		"path": "/api/send_claim_to_onprem_rccr",
+		"category": "Claims Rice and Corn",
+		"summary": "send Claim To On Prem RCCR",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "IRID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 1
+			},
+			{
+				"name": "FarmersID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 12345
+			},
+			{
+				"name": "FarmID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 111
+			},
+			{
+				"name": "LineCode",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "RC"
+			},
+			{
+				"name": "DateFiled",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "TypeOfDocument",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 1
+			},
+			{
+				"name": "CauseOfLoss",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "DateOfOccurence",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "UID",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "UID-001"
+			},
+			{
+				"name": "AreaDamaged",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 100
+			},
+			{
+				"name": "StageOfCultivationATL",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "PercentDamage",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "North",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "South",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "East",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "West",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "ActualDateOfPlanting",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "ExpectedDateOfHarvest",
+				"type": "date",
+				"required": false,
+				"nullable": true,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "SignatureImageLink",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": "https://example.com/image.png"
+			}
+		]
+	},
+	{
+		"id": "get_claims_rccr",
+		"method": "POST",
+		"path": "/api/get_claims_rccr",
+		"category": "Claims Rice and Corn",
+		"summary": "get Claims RCCR",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "LineCode",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "RC"
+			},
+			{
+				"name": "FarmersID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 12345
+			}
+		]
+	},
+	{
+		"id": "get_claim_rccr_by_uid",
+		"method": "POST",
+		"path": "/api/get_claim_rccr_by_uid",
+		"category": "Claims Rice and Corn",
+		"summary": "get Claim RCCRBy UID",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "LineCode",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "RC"
+			},
+			{
+				"name": "UID",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "UID-001"
+			}
+		]
+	},
+	{
+		"id": "send_application_to_onprem_clti",
+		"method": "POST",
+		"path": "/api/send_application_to_onprem_clti",
+		"category": "Application CLTI",
+		"summary": "send Application To On Prem CLTI",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "FarmersID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 12345
+			},
+			{
+				"name": "TypeOfCover",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 1
+			},
+			{
+				"name": "ProductID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 1
+			},
+			{
+				"name": "AmountOfCover",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 100
+			},
+			{
+				"name": "Premium",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 100
+			},
+			{
+				"name": "AmountOfLoan",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 100
+			},
+			{
+				"name": "TermsOfLoan",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "Age",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 1
+			},
+			{
+				"name": "DiscountRate",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 100
+			},
+			{
+				"name": "NetPremium",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 100
+			},
+			{
+				"name": "BasicPremium",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 100
+			},
+			{
+				"name": "DocStamp",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 100
+			},
+			{
+				"name": "PremiumTax",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 100
+			},
+			{
+				"name": "ServiceFee",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 100
+			},
+			{
+				"name": "WithholdingTax",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 100
+			},
+			{
+				"name": "UID",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "UID-001"
+			},
+			{
+				"name": "GrossPremium",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 100
+			},
+			{
+				"name": "Occupation",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "WorkAddress",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "DocMA",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "DocHC",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "SignatureImageLink",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": "https://example.com/image.png"
+			},
+			{
+				"name": "PrimBenFirstName",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "PrimBenMiddleName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "PrimBenLastName",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "PrimBenSuffix",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "PrimBenRelationship",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "PrimBenBirthday",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "1990-01-15"
+			},
+			{
+				"name": "SecBenFirstName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "SecBenMiddleName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "SecBenLastName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "SecBenSuffix",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "SecBenRelationship",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "SecBenBirthday",
+				"type": "date",
+				"required": false,
+				"nullable": true,
+				"example": "1990-01-15"
+			},
+			{
+				"name": "GuardFirstName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "GuardMiddleName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "GuardLastName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "GuardSuffix",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "GuardRelationship",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "GuardBirthday",
+				"type": "date",
+				"required": false,
+				"nullable": true,
+				"example": "1990-01-15"
+			},
+			{
+				"name": "SignatureGuardian",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "IsFarmerFamilyMember",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			},
+			{
+				"name": "FamilyMemberName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "FamilyMemberAddress",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "FamilyMemberRelationship",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			}
+		]
+	},
+	{
+		"id": "get_applications_clti",
+		"method": "POST",
+		"path": "/api/get_applications_clti",
+		"category": "Application CLTI",
+		"summary": "get Applications CLTI",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "FarmersID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 12345
+			}
+		]
+	},
+	{
+		"id": "get_application_clti_by_uid",
+		"method": "POST",
+		"path": "/api/get_application_clti_by_uid",
+		"category": "Application CLTI",
+		"summary": "get Application CLTIBy UID",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "UID",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "UID-001"
+			}
+		]
+	},
+	{
+		"id": "send_claim_to_onprem_clti",
+		"method": "POST",
+		"path": "/api/send_claim_to_onprem_clti",
+		"category": "Claims CLTI",
+		"summary": "send Claim To On Prem CLTI",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "TippAppID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 1
+			},
+			{
+				"name": "FarmersID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 12345
+			},
+			{
+				"name": "DateFiled",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "ClaimantLastName",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "ClaimantFirstName",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "ClaimantMiddleName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "DateIncident",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "ClaimantRelationship",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "CauseOfDeathRemarks",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "CauseOfDisabilityRemarks",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "CauseOfDismembermentRemarks",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "CoveredRiskID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			},
+			{
+				"name": "CoveredRiskRatesID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			},
+			{
+				"name": "UID",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "UID-001"
+			},
+			{
+				"name": "SignatureImageLink",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": "https://example.com/image.png"
+			}
+		]
+	},
+	{
+		"id": "get_claims_clti",
+		"method": "POST",
+		"path": "/api/get_claims_clti",
+		"category": "Claims CLTI",
+		"summary": "get Claims CLTI",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "FarmersID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 12345
+			}
+		]
+	},
+	{
+		"id": "get_claim_clti_by_uid",
+		"method": "POST",
+		"path": "/api/get_claim_clti_by_uid",
+		"category": "Claims CLTI",
+		"summary": "get Claim CLTIBy UID",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "UID",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "UID-001"
+			}
+		]
+	},
+	{
+		"id": "get_applications_hvc",
+		"method": "POST",
+		"path": "/api/get_applications_hvc",
+		"category": "Applications HVC",
+		"summary": "get Applications HVC",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "FarmersID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 12345
+			}
+		]
+	},
+	{
+		"id": "get_application_hvc_by_uid",
+		"method": "POST",
+		"path": "/api/get_application_hvc_by_uid",
+		"category": "Applications HVC",
+		"summary": "get Applications HVCBy UID",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "UID",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": "UID-001"
+			}
+		]
+	},
+	{
+		"id": "get_claims_hvc",
+		"method": "POST",
+		"path": "/api/get_claims_hvc",
+		"category": "Claims HVC",
+		"summary": "get Claims HVC",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "FarmersID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 12345
+			}
+		]
+	},
+	{
+		"id": "get_claim_hvc_by_uid",
+		"method": "POST",
+		"path": "/api/get_claim_hvc_by_uid",
+		"category": "Claims HVC",
+		"summary": "get Claim HVCBy UID",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "UID",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": "UID-001"
+			}
+		]
+	},
+	{
+		"id": "send_claim_to_onprem_hvc",
+		"method": "POST",
+		"path": "/api/send_claim_to_onprem_hvc",
+		"category": "Claims HVC",
+		"summary": "send Claim To On Prem HVC",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "LineCode",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "RC"
+			},
+			{
+				"name": "TypeOfClaims",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "FarmersID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 12345
+			},
+			{
+				"name": "DtFiled",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "DtReceived",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "ReceivedVia",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "PolicyNo",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "Lastname",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "Firstname",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "MiddleName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "ClaimantLastname",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "ClaimantFirstName",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "ClaimantMiddleName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "ClaimantContactNo",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "09123456789"
+			},
+			{
+				"name": "DtOccurence",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "CauseOfLoss",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "ProductID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 1
+			},
+			{
+				"name": "CIRID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 1
+			},
+			{
+				"name": "AreaDamage",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 100
+			},
+			{
+				"name": "FarmLocation",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "TagNo",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "CauseOfDeathRemarks",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "StageOfCultivationATL",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "VarietyID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 1
+			},
+			{
+				"name": "DegreeOfDamage",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 100
+			},
+			{
+				"name": "ExpectedDateofHarvest",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "CostOfProductionInputsATL",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "FarmID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 111
+			},
+			{
+				"name": "UID",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "UID-001"
+			},
+			{
+				"name": "ClaimRemarks",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "SignatureImageLink",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "https://example.com/image.png"
+			},
+			{
+				"name": "North",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "South",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "East",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "West",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "CauseofDeath",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "NoOfHeads",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 100
+			}
+		]
+	},
+	{
+		"id": "get_announcements",
+		"method": "POST",
+		"path": "/api/get_announcements",
+		"category": "Announcements",
+		"summary": "get Announcements",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			}
+		]
+	},
+	{
+		"id": "send_application_to_onprem_hvc",
+		"method": "POST",
+		"path": "/api/send_application_to_onprem_hvc",
+		"category": "HVC Application Submit",
+		"summary": "send Application To On Prem HVC",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "AppType",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "FarmerCategory",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "FarmersID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 12345
+			},
+			{
+				"name": "FarmID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 111
+			},
+			{
+				"name": "AreaInsured",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 100
+			},
+			{
+				"name": "FarmStreet",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "FarmBarangay",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "FarmMunicipality",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "FarmProvince",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "North",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "East",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "South",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "West",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "GeorefID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			},
+			{
+				"name": "VarietyID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 1
+			},
+			{
+				"name": "CropType",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "DtPlanting",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "DtHarvest",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "NoOfTrees",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 100
+			},
+			{
+				"name": "LandCategory",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "AmountCover",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 100
+			},
+			{
+				"name": "TenurialStatus",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "Premium",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 100
+			},
+			{
+				"name": "IsFree",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 1
+			},
+			{
+				"name": "UID",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "UID-001"
+			},
+			{
+				"name": "ApplicationRemarks",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "PaymentMethod",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "PaymentMethodNumber",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "09123456789"
+			},
+			{
+				"name": "IsDPConsent",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 1
+			},
+			{
+				"name": "FarmerSignature",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "https://example.com/image.png"
+			},
+			{
+				"name": "DocIFPB",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "PrimBenFirstName",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "PrimBenMiddleName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "PrimBenLastName",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "PrimBenSuffix",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "PrimBenRelationship",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "PrimBenBirthday",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "1990-01-15"
+			},
+			{
+				"name": "GuardFirstName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "GuardMiddleName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "GuardLastName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "GuardSuffix",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "GuardRelationship",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "GuardBirthday",
+				"type": "date",
+				"required": false,
+				"nullable": true,
+				"example": "1990-01-15"
+			},
+			{
+				"name": "DtEffectivity",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "DtExpiry",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			}
+		]
+	},
+	{
+		"id": "get_claims_livestock",
+		"method": "POST",
+		"path": "/api/get_claims_livestock",
+		"category": "Livestock",
+		"summary": "get Claims Livestock",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "FarmersID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 12345
+			}
+		]
+	},
+	{
+		"id": "get_claim_livestock_by_uid",
+		"method": "POST",
+		"path": "/api/get_claim_livestock_by_uid",
+		"category": "Livestock",
+		"summary": "get Claim Livestock By UID",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "UID",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": "UID-001"
+			}
+		]
+	},
+	{
+		"id": "get_applications_livestock",
+		"method": "POST",
+		"path": "/api/get_applications_livestock",
+		"category": "Livestock",
+		"summary": "get Applications Livestock",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "FarmersID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 12345
+			}
+		]
+	},
+	{
+		"id": "get_application_livestock_by_uid",
+		"method": "POST",
+		"path": "/api/get_application_livestock_by_uid",
+		"category": "Livestock",
+		"summary": "get Application Livestock By UID",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "UID",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": "UID-001"
+			}
+		]
+	},
+	{
+		"id": "get_applications_livestock_animals",
+		"method": "POST",
+		"path": "/api/get_applications_livestock_animals",
+		"category": "Livestock",
+		"summary": "get Applications Livestock Animals",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "MobileLogbookID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			},
+			{
+				"name": "LogID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			},
+			{
+				"name": "FarmersID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 12345
+			}
+		]
+	},
+	{
+		"id": "send_claim_to_onprem_livestock",
+		"method": "POST",
+		"path": "/api/send_claim_to_onprem_livestock",
+		"category": "Livestock",
+		"summary": "send Claim To On Prem Livestock",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "CNoticeID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 1
+			},
+			{
+				"name": "LineCode",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "RC"
+			},
+			{
+				"name": "TypeOfClaims",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "FarmersID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 12345
+			},
+			{
+				"name": "DtFiled",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "DtReceived",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "Lastname",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "Firstname",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "MiddleName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "ClaimantLastname",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "ClaimantFirstName",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "ClaimantMiddleName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "ClaimantContactNo",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "09123456789"
+			},
+			{
+				"name": "PolicyNo",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "DtOccurence",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "CauseOfLoss",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "ProductID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 1
+			},
+			{
+				"name": "CIRID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 1
+			},
+			{
+				"name": "TypeOfAnimal",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "EarTagNo",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "AgeAtTimeOfApplication",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "AgeAtTimeOfDeath",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "Sex",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "BrandNo",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "NumberOfDeadAnimal",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "Breed",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "ProofOfOwnership",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "PurposeOfAnimal",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "WhenDidAnimalFallSick",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "DiseaseInvolved",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "DtConsultVeterinarian",
+				"type": "date",
+				"required": false,
+				"nullable": true,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "VeterinarianName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "VeterinarianAddress",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "HowSoonAfterHeWasCalledIn",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "SubsequentVisitDidHeMake",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "GivenAssistanceBeforeVeterinarian",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "ClaimIndemnificationAmount",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 100
+			},
+			{
+				"name": "Stat",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "IsActive",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			},
+			{
+				"name": "DtAdded",
+				"type": "date",
+				"required": false,
+				"nullable": true,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "AddedByUsrID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			},
+			{
+				"name": "DtLastModified",
+				"type": "date",
+				"required": false,
+				"nullable": true,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "LastModifiedByUsrID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			},
+			{
+				"name": "NLNo",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "TagNo",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "UID",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "UID-001"
+			},
+			{
+				"name": "CIStatus",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "PABSStatus",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "ClaimRemarks",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "DateAdded",
+				"type": "date",
+				"required": false,
+				"nullable": true,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "SignatureImageLink",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "https://example.com/image.png"
+			},
+			{
+				"name": "CauseOfDeath",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "causeofDeathRemarks",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "NoOfHeads",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 100
+			}
+		]
+	},
+	{
+		"id": "send_application_to_onprem_livestock_animal",
+		"method": "POST",
+		"path": "/api/send_application_to_onprem_livestock_animal",
+		"category": "Livestock",
+		"summary": "send Application To On Prem Livestock Animal",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "MobileLogbookID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 1
+			},
+			{
+				"name": "FarmersID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 12345
+			},
+			{
+				"name": "ProductID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 1
+			},
+			{
+				"name": "Purpose",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "EarmarkTagBldgNo",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "Sex",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "Age",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 1
+			},
+			{
+				"name": "DtBirth",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "1990-01-15"
+			},
+			{
+				"name": "Breed",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "BasicColor",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "Origin",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "PurchasePriceBookValue",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "InsID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			},
+			{
+				"name": "AppID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			},
+			{
+				"name": "LogID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			},
+			{
+				"name": "TypeOfBroiler",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "AmountCover",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 100
+			},
+			{
+				"name": "GrossPremium",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 100
+			},
+			{
+				"name": "NetPremium",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 100
+			},
+			{
+				"name": "Terms",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "TermsDays",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "HeadCount",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "Unit",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "ClaimsHeadCountBalance",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "IsActive",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			}
+		]
+	},
+	{
+		"id": "send_application_to_onprem_livestock",
+		"method": "POST",
+		"path": "/api/send_application_to_onprem_livestock",
+		"category": "Livestock",
+		"summary": "send Application To On Prem Livestock",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "MobileLogbookID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 1
+			},
+			{
+				"name": "LogID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			},
+			{
+				"name": "AppType",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "FarmerCategory",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "DtOfApplication",
+				"type": "date",
+				"required": false,
+				"nullable": true,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "FarmersID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 12345
+			},
+			{
+				"name": "GroupID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			},
+			{
+				"name": "LIPNo",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "DtEffectivity",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "DtExpiry",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "OrNo",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "DtOR",
+				"type": "date",
+				"required": false,
+				"nullable": true,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "OrAmount",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 100
+			},
+			{
+				"name": "TotalGrossPremium",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 100
+			},
+			{
+				"name": "Discount",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "BasicPremium",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 100
+			},
+			{
+				"name": "DocStamp",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 100
+			},
+			{
+				"name": "PremiumTax",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 100
+			},
+			{
+				"name": "TotalAmountRemitted",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 100
+			},
+			{
+				"name": "TotalNoInsured",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "TotalSumInsured",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "TotalHeadCount",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "Deductible",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "IsActive",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			},
+			{
+				"name": "DtProd",
+				"type": "date",
+				"required": false,
+				"nullable": true,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "DtVerified",
+				"type": "date",
+				"required": false,
+				"nullable": true,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "VerifiedBy",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "DtAdded",
+				"type": "date",
+				"required": false,
+				"nullable": true,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "AddedByUsrID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			},
+			{
+				"name": "DtLastModified",
+				"type": "date",
+				"required": false,
+				"nullable": true,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "LastModifiedByUsrID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			},
+			{
+				"name": "ServiceFee",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 100
+			},
+			{
+				"name": "IsFree",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			},
+			{
+				"name": "UID",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "UID-001"
+			},
+			{
+				"name": "PaymentStatus",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "PaymentApprovedByUserID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			},
+			{
+				"name": "DtPaymentApproved",
+				"type": "date",
+				"required": false,
+				"nullable": true,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "PaymentRejectByUserID",
+				"type": "number",
+				"required": false,
+				"nullable": true,
+				"example": 1
+			},
+			{
+				"name": "DtPaymentReject",
+				"type": "date",
+				"required": false,
+				"nullable": true,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "ApplicationStatus",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "PABSStatus",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "ApplicationRemarks",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "PaymentMethod",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "EXAMPLE"
+			},
+			{
+				"name": "PaymentMethodNumber",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": "09123456789"
+			},
+			{
+				"name": "SignatureImageLink",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "https://example.com/image.png"
+			},
+			{
+				"name": "DocIFPB",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "PrimBenFirstName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "PrimBenMiddleName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "PrimBenLastName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "PrimBenSuffix",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "PrimBenRelationship",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "PrimBenBirthday",
+				"type": "date",
+				"required": false,
+				"nullable": true,
+				"example": "1990-01-15"
+			},
+			{
+				"name": "GuardFirstName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "GuardMiddleName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "GuardLastName",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "GuardSuffix",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "GuardRelationship",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "GuardBirthday",
+				"type": "date",
+				"required": false,
+				"nullable": true,
+				"example": "1990-01-15"
+			},
+			{
+				"name": "Stat",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			},
+			{
+				"name": "TypeCover",
+				"type": "string",
+				"required": false,
+				"nullable": true,
+				"example": null
+			}
+		]
+	},
+	{
+		"id": "livestock_validation",
+		"method": "POST",
+		"path": "/api/livestock_validation",
+		"category": "Livestock",
+		"summary": "Livestock Validation",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			}
+		]
+	},
+	{
+		"id": "send_proof_of_payment",
+		"method": "POST",
+		"path": "/api/send_proof_of_payment",
+		"category": "Proof of Payment",
+		"summary": "send Proof Of Payment",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "LineCode",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "RC"
+			},
+			{
+				"name": "UID",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "UID-001"
+			},
+			{
+				"name": "ImageLink",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "https://example.com/image.png"
+			}
+		]
+	},
+	{
+		"id": "send_qr_password_reset",
+		"method": "POST",
+		"path": "/api/send_qr_password_reset",
+		"category": "QR Password Reset",
+		"summary": "send QRCode",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "FarmersID",
+				"type": "string",
+				"required": true,
+				"nullable": false,
+				"example": "12345"
+			}
+		]
+	},
+	{
+		"id": "get_pcic_accounts",
+		"method": "POST",
+		"path": "/api/get_pcic_accounts",
+		"category": "PCIC Accounts",
+		"summary": "get PCICAccounts",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			}
+		]
+	},
+	{
+		"id": "get_insured_area",
+		"method": "POST",
+		"path": "/api/get_insured_area",
+		"category": "Validations",
+		"summary": "get Insured Area",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "FarmID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 111
+			},
+			{
+				"name": "InceptionDate",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "HarvestDate",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			}
+		]
+	},
+	{
+		"id": "check_existing_covers",
+		"method": "POST",
+		"path": "/api/check_existing_covers",
+		"category": "Validations",
+		"summary": "check Existing Covers",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "FarmersID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 12345
+			},
+			{
+				"name": "InceptionDate",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "HarvestDate",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			}
+		]
+	},
+	{
+		"id": "clti_computation_adss",
+		"method": "POST",
+		"path": "/api/clti_computation_adss",
+		"category": "Validations",
+		"summary": "CLTIComputation ADSS",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "AmountOfCover",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 100
+			},
+			{
+				"name": "TermType",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 1
+			}
+		]
+	},
+	{
+		"id": "rice_validation",
+		"method": "POST",
+		"path": "/api/rice_validation",
+		"category": "Validations",
+		"summary": "Rice Validation",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			}
+		]
+	},
+	{
+		"id": "hvc_validation",
+		"method": "POST",
+		"path": "/api/hvc_validation",
+		"category": "Validations",
+		"summary": "HVCValidation",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			}
+		]
+	},
+	{
+		"id": "get_total_sum_insured_clti",
+		"method": "POST",
+		"path": "/api/get_total_sum_insured_clti",
+		"category": "Validations",
+		"summary": "Get Total Sum Insured CLTI",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			},
+			{
+				"name": "FarmersID",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 12345
+			},
+			{
+				"name": "EffectivityDate",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			},
+			{
+				"name": "ExpiryDate",
+				"type": "date",
+				"required": true,
+				"nullable": false,
+				"example": "2026-01-01"
+			}
+		]
+	},
+	{
+		"id": "clti_validation",
+		"method": "POST",
+		"path": "/api/clti_validation",
+		"category": "Validations",
+		"summary": "CLTIValidation",
+		"fields": [
+			{
+				"name": "Region",
+				"type": "number",
+				"required": true,
+				"nullable": false,
+				"example": 3
+			}
+		]
+	}
+]

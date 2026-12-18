@@ -5,10 +5,10 @@ import { healthContract } from "./health/health.contract.js"
 import { meContract } from "./me/me.contract.js"
 import { mobileContract } from "./mobile/mobile.contract.js"
 import { rbacContract } from "./rbac/rbac.contract.js"
-import { ticketContract } from "./tickets/tickets.contract.js"
+import { workbenchContract } from "./workbench/workbench.contract.js"
 
 /**
- * V1 contract router (versioned paths: /v1/todos, /v1/health, /v1/tickets)
+ * V1 contract router (versioned paths: /v1/health, /v1/workbench)
  * Assembles all v1 feature contracts and applies the /v1 prefix
  */
 export const v1Contract = oc.prefix("/v1").router(
@@ -18,7 +18,7 @@ export const v1Contract = oc.prefix("/v1").router(
 		me: meContract,
 		mobile: mobileContract,
 		rbac: rbacContract,
-		ticket: ticketContract,
+		workbench: workbenchContract,
 	})
 )
 

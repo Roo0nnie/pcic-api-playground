@@ -82,50 +82,34 @@ describe("permissionAvailability", () => {
 })
 
 describe("navItems", () => {
-	it("defines base and RBAC-gated dashboard destinations", () => {
-		expect(navItems).toEqual(
-			expect.arrayContaining([
-				expect.objectContaining({ label: "Dashboard", href: "/dashboard" }),
-				expect.objectContaining({ label: "Submit Ticket", href: "/submit-ticket" }),
-				expect.objectContaining({
-					label: "Todos / Posts",
-					href: "/todos",
-					requiredPermission: "posts:read",
-				}),
-				expect.objectContaining({
-					label: "User Management",
-					href: "/user-management",
-					section: "Administration",
-					requiredPermission: ["users:read", "users:manage"],
-				}),
-			])
-		)
+	it("defines the dashboard and the admin-only API workbench", () => {
+		expect(navItems).toEqual([
+			expect.objectContaining({ label: "Dashboard", href: "/dashboard" }),
+			expect.objectContaining({
+				label: "API Workbench",
+				href: "/api-workbench",
+				requiredRole: "Admin",
+			}),
+		])
 	})
 
-	it("filters visible items from the shared access helper", () => {
-		expect(getAccessibleNavItems(noAccess).map(item => item.label)).toEqual([
-			"Dashboard",
-			"Submit Ticket",
-		])
-
-		expect(
-			getAccessibleNavItems({ roles: [], permissions: ["posts:*"] }).map(item => item.label)
-		).toContain("Todos / Posts")
-
-		expect(
-			getAccessibleNavItems({ roles: [], permissions: ["users:read"] }).map(item => item.label)
-		).toContain("User Management")
-
+	it("shows the workbench to administrators only", () => {
+		expect(getAccessibleNavItems(noAccess).map(item => item.label)).toEqual(["Dashboard"])
 		expect(
 			getAccessibleNavItems({ roles: ["Admin"], permissions: [] }).map(item => item.label)
-		).toEqual(["Dashboard", "Submit Ticket", "Todos / Posts", "User Management"])
+		).toEqual(["Dashboard", "API Workbench"])
+		// The workbench makes the server call arbitrary URLs: administrators only.
+		expect(
+			getAccessibleNavItems({
+				roles: [],
+				permissions: ["users:read", "users:manage", "posts:*"],
+			}).map(item => item.label)
+		).not.toContain("API Workbench")
 	})
 
 	it("resolves mobile header titles from dashboard routes", () => {
 		expect(getDashboardRouteTitle("/dashboard")).toBe("Dashboard")
-		expect(getDashboardRouteTitle("/submit-ticket")).toBe("Submit Ticket")
-		expect(getDashboardRouteTitle("/todos")).toBe("Todos / Posts")
-		expect(getDashboardRouteTitle("/user-management")).toBe("User Management")
+		expect(getDashboardRouteTitle("/api-workbench")).toBe("API Workbench")
 		expect(getDashboardRouteTitle("/account")).toBe("Account")
 	})
 })
