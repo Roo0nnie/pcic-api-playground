@@ -1,0 +1,81 @@
+# Render Blueprint for the backend API (NestJS).
+#
+# Uses the existing apps/backend/Dockerfile, which builds from the repo root
+# (turbo prune), so the monorepo workspace packages are available.
+#
+# Secrets (sync: false) are prompted for in the Render dashboard on first
+# deploy. They are never stored in this file.
+services:
+  - type: web
+    name: pcic-api-backend
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    dockerfilePath: ./apps/backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    # Only rebuild when the backend or the packages it depends on change.
+    buildFilter:
+      paths:
+        - apps/backend/**
+        - packages/**
+        - pnpm-lock.yaml
+        - pnpm-workspace.yaml
+        - package.json
+        - turbo.json
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: LOG_LEVEL
+        value: info
+
+      # Database (Supabase session pooler, port 5432).
+      - key: DATABASE_URL
+        sync: false
+
+      # Auth
+      - key: BETTER_AUTH_SECRET
+        generateValue: true
+      # Public URL of this service, e.g. https://pcic-api-backend.onrender.com
+      - key: BETTER_AUTH_URL
+        sync: false
+      # Origin(s) of the web app, comma-separated, no trailing slash.
+      - key: CORS_ORIGINS
+        sync: false
+      - key: BETTER_AUTH_TRUSTED_ORIGINS
+        sync: false
+      - key: APP_WEB_URL
+        sync: false
+
+      # Mail. Production refuses to start without SMTP_HOST, unless email
+      # verification is turned off and the mailer is not needed.
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_SECURE
+        value: "false"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: EMAIL_VERIFICATION_ENABLED
+        value: "true"
+      - key: EMAIL_VERIFICATION_REQUIRED
+        value: "true"
+
+      # Optional: Google OAuth, Redis, API docs
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: ENABLE_API_DOCS
+        value: "false"
