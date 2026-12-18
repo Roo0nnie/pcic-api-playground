@@ -61,14 +61,19 @@ See `.env.example` for reference.
 
 ## Scripts
 
-| Command          | Description            |
-| ---------------- | ---------------------- |
-| `pnpm dev`       | Start dev server       |
-| `pnpm build`     | Build for production   |
-| `pnpm start`     | Start production build |
-| `pnpm lint`      | Run ESLint             |
-| `pnpm typecheck` | Type check             |
-| `pnpm pwa:icons` | Generate PWA icons     |
+| Command              | Description                                    |
+| -------------------- | ---------------------------------------------- |
+| `pnpm dev`           | Start dev server                               |
+| `pnpm build`         | Build for production                           |
+| `pnpm start`         | Start production build                         |
+| `pnpm lint`          | Run ESLint                                     |
+| `pnpm typecheck`     | Type check                                     |
+| `pnpm pwa:icons`     | Generate PWA icons                             |
+| `pnpm api:endpoints` | Rebuild the API Workbench catalog from `docs/` |
+
+## API Workbench
+
+Administrator-only tool at `/api-workbench` for testing the PCIC Mobile App API. See [features/api-workbench/README.md](features/api-workbench/README.md).
 
 ## PWA
 

@@ -1,12 +1,7 @@
-import {
-	DashboardSquare01Icon,
-	Task01Icon,
-	Ticket01Icon,
-	UserMultipleIcon,
-} from "@hugeicons/core-free-icons"
+import { ApiIcon, DashboardSquare01Icon } from "@hugeicons/core-free-icons"
 import { type IconSvgElement } from "@hugeicons/react"
 
-import { type PermissionName } from "@repo/contracts"
+import { ADMIN_ROLE, type PermissionName } from "@repo/contracts"
 
 import { canAccess, type AccessProfile, type RoleRequirement } from "./access"
 
@@ -28,22 +23,10 @@ export const navItems: readonly DashboardNavItem[] = [
 		icon: DashboardSquare01Icon,
 	},
 	{
-		label: "Submit Ticket",
-		href: "/submit-ticket",
-		icon: Ticket01Icon,
-	},
-	{
-		label: "Todos / Posts",
-		href: "/todos",
-		icon: Task01Icon,
-		requiredPermission: "posts:read",
-	},
-	{
-		label: "User Management",
-		href: "/user-management",
-		icon: UserMultipleIcon,
-		section: "Administration",
-		requiredPermission: ["users:read", "users:manage"],
+		label: "API Workbench",
+		href: "/api-workbench",
+		icon: ApiIcon,
+		requiredRole: ADMIN_ROLE,
 	},
 ]
 

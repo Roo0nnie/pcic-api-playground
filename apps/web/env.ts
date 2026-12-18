@@ -91,6 +91,18 @@ export const env = createEnv({
 		MOBILE_ANDROID_PACKAGES: z.string().optional(),
 		MOBILE_ANDROID_SHA256_FINGERPRINTS: z.string().optional(),
 		MOBILE_IOS_APP_IDS: z.string().optional(),
+
+		// API Workbench (/api-workbench). All optional. The DEFAULT_* values seed an admin's
+		// first environment in the browser; the API key reaches that admin's browser,
+		// so only put credentials here that an administrator may see. Plain strings: the page
+		// ignores a malformed value instead of failing the boot.
+		PCIC_WORKBENCH_ENV_NAME: z.string().optional(),
+		PCIC_WORKBENCH_BASE_URL: z.string().optional(),
+		PCIC_WORKBENCH_API_KEY: z.string().optional(),
+		PCIC_WORKBENCH_TIMEOUT_MS: z.string().optional(),
+		// Comma-separated origins the workbench proxy may call. Empty allows any http(s) URL,
+		// which lets an administrator reach internal hosts from this server: set it in production.
+		PCIC_WORKBENCH_ALLOWED_TARGETS: z.string().optional(),
 	},
 
 	/**
@@ -155,6 +167,13 @@ export const env = createEnv({
 		MOBILE_ANDROID_PACKAGES: process.env.MOBILE_ANDROID_PACKAGES,
 		MOBILE_ANDROID_SHA256_FINGERPRINTS: process.env.MOBILE_ANDROID_SHA256_FINGERPRINTS,
 		MOBILE_IOS_APP_IDS: process.env.MOBILE_IOS_APP_IDS,
+
+		// API Workbench
+		PCIC_WORKBENCH_ENV_NAME: process.env.PCIC_WORKBENCH_ENV_NAME,
+		PCIC_WORKBENCH_BASE_URL: process.env.PCIC_WORKBENCH_BASE_URL,
+		PCIC_WORKBENCH_API_KEY: process.env.PCIC_WORKBENCH_API_KEY,
+		PCIC_WORKBENCH_TIMEOUT_MS: process.env.PCIC_WORKBENCH_TIMEOUT_MS,
+		PCIC_WORKBENCH_ALLOWED_TARGETS: process.env.PCIC_WORKBENCH_ALLOWED_TARGETS,
 
 		// Client-side variables
 		NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
