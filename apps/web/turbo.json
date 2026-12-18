@@ -4,6 +4,7 @@
 	"tasks": {
 		"build": {
 			"dependsOn": ["^build"],
+			"env": ["BACKEND_PROXY_URL", "INTERNAL_API_BASE_URL"],
 			"outputs": [".next/**", "!.next/cache/**", "next-env.d.ts"]
 		},
 		"dev": {
