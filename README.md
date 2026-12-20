@@ -1,88 +1,123 @@
-# Quanby Turbo Template
+# PCIC API Workbench
 
-A TypeScript-first monorepo template using **Turborepo** and **pnpm** for full-stack development.
+A browser tool for testing the **PCIC Mobile App API**. It replaces a shared Postman collection: pick an endpoint, fill in a form, send the request and read the response. It lives at `/api-workbench` and is open to **administrators only**.
 
-## Tech Stack
+The repo is a **Turborepo + pnpm** monorepo built on the Quanby Turbo Template, so the template's auth, roles, deployment and tooling are still here.
 
-| Layer     | Technology                          |
-| --------- | ----------------------------------- |
-| Frontend  | Next.js 16, Tailwind CSS, shadcn/ui |
-| Backend   | NestJS                              |
-| Mobile    | Flutter                             |
-| Database  | Drizzle ORM + PostgreSQL            |
-| Auth      | Better Auth                         |
-| Contracts | Zod schemas + DTOs                  |
+## What you can do
 
-## Create a repo from this template
+- Browse 48 PCIC endpoints, grouped by category and generated from [the API user guide](docs/PCIC_Mobile_App_API_User_Guide.md).
+- Send requests from generated forms, and view responses as a JSON tree or a table.
+- Switch between environments (base URL, `x-api-key`, headers, timeout).
+- Get the bearer token automatically, with a manual override per environment.
+- Save presets, add custom endpoints, copy requests as cURL, and review request history.
 
-The new repository's default branch follows this template's default branch, `dev`.
+## How it works
 
-On GitHub, open this repository and choose **Use this template**, then **Create a new repository**. Pick the owner, repository name, and visibility. Leave **Include all branches** unchecked.
+```mermaid
+flowchart LR
+    B["Browser<br/>/api-workbench"]
+    W["Web app (Next.js)<br/>proxy route"]
+    A["Backend (NestJS)<br/>/api/v1"]
+    D[("PostgreSQL")]
+    P["PCIC API and<br/>token service"]
 
-From the CLI, create a private repository:
-
-```bash
-gh repo create <org>/<name> --template Quanby-IT-Solutions/turbo-template --private
+    B -->|send request| W
+    W -->|forward| P
+    B -->|sign in, shared data| A
+    A --> D
 ```
 
-Pass `--public` instead of `--private` when the new repository should be public. Do not pass `--include-all-branches`. Leaving that flag off is the default, and it is the right choice for a normal app repository: only `dev` should copy, while leftover scratch branches such as `scratch/ci-workflow-call-check` and environment branches stay on the template remote.
+1. You sign in. The backend (Better Auth) checks your session and your role.
+2. The workbench loads the team's environments, custom endpoints and presets from the database.
+3. When you press send, the browser posts the request to the web app's proxy route, and the web server calls the PCIC API. CORS does not apply, and a base URL such as `http://127.0.0.1:8082` means the machine running the web app.
+4. The response comes back through the proxy and is shown in the browser.
 
-When the repository exists, continue with [Quick Start](#quick-start).
+### Where data is kept
+
+| Data                                                 | Kept in                       | Shared with the team |
+| ---------------------------------------------------- | ----------------------------- | -------------------- |
+| Environments, custom endpoints, presets              | Database (and a browser copy) | Yes                  |
+| Request history, your Region, automatic bearer token | Your browser only             | No                   |
+| The built-in endpoint list                           | `config/endpoints.json`       | Through git          |
+
+API keys and token overrides are encrypted in the database with a key derived from `BETTER_AUTH_SECRET`. If that secret changes, they read as empty and must be entered again. The browser copy in `localStorage` is **not** encrypted, and preset bodies can hold farmers' personal data, so use the workbench only on a device you trust.
+
+More detail (endpoint format, token rules, proxy limits): [apps/web/features/api-workbench/README.md](apps/web/features/api-workbench/README.md).
 
 ## Quick Start
 
+You need Node 22.22.1+, pnpm 10.15.1+ and a local PostgreSQL. Flutter is only needed for the mobile app.
+
 ```bash
-# Install dependencies
+# 1. Clone and install
+git clone https://github.com/Roo0nnie/pcic-api-playground.git
+cd pcic-api-playground
 pnpm install
 
-# Set up environment files (copy from .env.example)
+# 2. Create the env files
 cp apps/backend/.env.example apps/backend/.env
 cp apps/web/.env.example apps/web/.env
 cp packages/db/.env.example packages/db/.env
-cp apps/mobile/.env.example apps/mobile/.env
+```
 
-# Generate BETTER_AUTH_SECRET and paste it into apps/backend/.env — the backend
-# refuses to boot while this is the template placeholder (see below).
-openssl rand -base64 32
+3. Fill in the values:
 
-# In packages/db/.env, set SEED_ADMIN_PASSWORD (see that file). Backend e2e
-# reads the same variable from the same file — do not copy it into
-# apps/backend/.env. Put the same DATABASE_URL in both env files so seed and
-# the API use one local database. The examples ship <user>:<password>
-# placeholders, not a working credential.
+| File                | Set                                                                            |
+| ------------------- | ------------------------------------------------------------------------------ |
+| `apps/backend/.env` | `DATABASE_URL`, and `BETTER_AUTH_SECRET` (run `openssl rand -base64 32`)       |
+| `packages/db/.env`  | The same `DATABASE_URL`, and `SEED_ADMIN_PASSWORD` (choose one)                |
+| `apps/web/.env`     | Optional: the `PCIC_WORKBENCH_*` variables, to pre-fill your first environment |
 
-# Push the schema before seed, dev, and pnpm test. With Postgres configured,
-# pnpm test needs this schema. Non-interactive db:push applies only changes
-# that need no confirmation; run it in a terminal to answer prompts.
+```bash
+# 4. Build the shared packages, then create the tables and the admin user
+pnpm build
 pnpm db:push
 pnpm db:seed
 
-# Backend e2e (14 tests) against that seeded database
-pnpm -F @repo/backend test:e2e
-
-# Build packages (required for first run)
-pnpm build
-
-# Generate AI agent rules from .ruler/ (see "AI agent rules" below)
-pnpm dlx @intellectronica/ruler apply
-
-# Start development (web :3001, backend :3000 — separate ports)
-pnpm dev
+# 5. Start the backend and the web app, each in its own terminal
+pnpm dev:backend
+pnpm dev:web
 ```
 
-Flutter is required only for mobile tests. Web and backend adopters can run `pnpm test` without Flutter on `PATH`. `@repo/mobile` skips those tests and prints `Flutter is required for mobile tests and was skipped.` When Flutter is installed, `pnpm test` and `pnpm test:cov` both run `flutter test --coverage`. CI runs `pnpm turbo test:cov`, which calls the same mobile script, so a Node-only clone and CI stay aligned.
-
-When Postgres is configured, run `pnpm db:push` before `pnpm test`. Database-backed tests soft-skip until that schema is present, and the skip message names `pnpm db:push`.
-
-Audit and privilege-guard database unit specs expect seed data after `pnpm db:push`; full coverage of those specs needs `pnpm db:seed`.
-
-After `pnpm dev`:
+6. Open http://localhost:3001 and sign in as `admin@turbo-template.local` with your `SEED_ADMIN_PASSWORD`.
+7. Open **API Workbench** in the sidebar.
+8. Open **Environments**, then set the Base URL and `x-api-key`. Ask a teammate for the values if the list is empty.
+9. Type your **Region** in the header, pick an endpoint and send.
 
 | Service       | URL                               |
 | ------------- | --------------------------------- |
 | Web           | http://localhost:3001             |
 | Backend API   | http://localhost:3000/api/v1      |
 | API reference | http://localhost:3000/api/v1/docs |
+
+`pnpm db:seed` refuses to run against a non-local database. `pnpm dev` starts every app, including mobile.
+
+## Updating the endpoint list
+
+Edit [docs/PCIC_Mobile_App_API_User_Guide.md](docs/PCIC_Mobile_App_API_User_Guide.md), then:
+
+```bash
+pnpm --filter @repo/web api:endpoints
+```
+
+Commit the changed `apps/web/features/api-workbench/config/endpoints.json`. Do not edit it by hand: a test fails when it differs from the guide.
+
+## Hosted deployment
+
+- **Backend:** [render.yaml](render.yaml) deploys it to Render from `main`. Secrets are entered in the Render dashboard.
+- **Web on a different host:** set `BACKEND_PROXY_URL` to the backend's URL, and point `NEXT_PUBLIC_API_BASE_URL` at the web app's own `/api`, so the session cookie stays on one origin.
+- Set `PCIC_WORKBENCH_ALLOWED_TARGETS` on the web app to the PCIC API and token service origins. When it is empty, an administrator can make the server call any URL, including hosts on its own network.
+
+The AWS setup under [Deployment](#deployment) comes from the template.
+
+## Tests and tooling
+
+Flutter is required only for mobile tests. Web and backend adopters can run `pnpm test` without Flutter on `PATH`. `@repo/mobile` skips those tests and prints `Flutter is required for mobile tests and was skipped.` When Flutter is installed, `pnpm test` and `pnpm test:cov` both run `flutter test --coverage`. CI runs `pnpm turbo test:cov`, which calls the same mobile script, so a Node-only clone and CI stay aligned.
+
+When Postgres is configured, run `pnpm db:push` before `pnpm test`. Database-backed tests soft-skip until that schema is present, and the skip message names `pnpm db:push`.
+
+Audit and privilege-guard database unit specs expect seed data after `pnpm db:push`; full coverage of those specs needs `pnpm db:seed`.
 
 ### AI agent rules
 
@@ -96,11 +131,11 @@ Agent instructions are managed with [Ruler](https://github.com/intellectronica/r
 
 ## Contributing
 
-Develop from [Quick Start](#quick-start). Open pull requests against `dev`. Keep commit messages and pull request text factual. This is a public template. Flutter is required only for mobile tests; `pnpm test` runs without it.
+Develop from [Quick Start](#quick-start). Open pull requests against `main`. Keep commit messages and pull request text factual. Flutter is required only for mobile tests; `pnpm test` runs without it.
 
 ## Coverage thresholds are a floor
 
-These coverage numbers are the minimum for the scaffold. In your real project, raise them as you add tested features following the template's patterns — never lower them. Example modules (todo/notes) are excluded from coverage because you'll replace them. See `docs/QA-SETUP-CHANGES.md` for the full table.
+These coverage numbers are the minimum for the scaffold. In your real project, raise them as you add tested features following the template's patterns — never lower them. Example modules are excluded from coverage. See `docs/QA-SETUP-CHANGES.md` for the full table.
 
 ### Run on a single port (Docker + Nginx)
 
@@ -165,7 +200,7 @@ changes are needed; if it splits web/api across different domains, update
 
 ```
 ├── apps/
-│   ├── web/           # Next.js frontend (port 3001)
+│   ├── web/           # Next.js frontend (port 3001), workbench in features/api-workbench
 │   ├── backend/       # NestJS API (port 3000)
 │   └── mobile/        # Flutter app
 ├── packages/
@@ -204,7 +239,7 @@ changes are needed; if it splits web/api across different domains, update
 | `COMPOSE_PROFILES`                      | ❌            | Root/Docker          | `docker-proxy` runs bundled Nginx; empty = external proxy                                                                                                                                                      |
 | `SENTRY_ENABLED`                        | ❌            | Backend, Web, Mobile | Crash reporting master switch (off unless `true` **and** a DSN is set). Mobile reads it as a `--dart-define`, not an env var                                                                                   |
 | `SENTRY_DSN`                            | ❌            | Backend, Web, Mobile | Ingest DSN (backend + web server/edge; mobile takes it as a `--dart-define`)                                                                                                                                   |
-| `SENTRY_ENVIRONMENT`                    | ❌            | Backend, Web, Mobile | Environment tag. Backend/web default to `NODE_ENV`; mobile derives it from `APP_ENV` in `apps/mobile/config/<env>.json` (`development` / `staging` / `production`)                                                                                                    |
+| `SENTRY_ENVIRONMENT`                    | ❌            | Backend, Web, Mobile | Environment tag. Backend/web default to `NODE_ENV`; mobile derives it from `APP_ENV` in `apps/mobile/config/<env>.json` (`development` / `staging` / `production`)                                             |
 | `SENTRY_TRACES_SAMPLE_RATE`             | ❌            | Backend              | Trace sampling 0–1 (default: 0, errors only)                                                                                                                                                                   |
 | `NEXT_PUBLIC_SENTRY_ENABLED`            | ❌            | Web                  | Browser crash reporting switch                                                                                                                                                                                 |
 | `NEXT_PUBLIC_SENTRY_DSN`                | ❌            | Web                  | Browser ingest DSN                                                                                                                                                                                             |
@@ -749,10 +784,10 @@ This avoids cases where a backend-only build misses required workspace package b
 // Auth configuration
 import { auth } from "@repo/auth"
 // API contracts & DTOs
-import { CreateTodoDto, TodoSchema } from "@repo/contracts"
+import { v1Contract } from "@repo/contracts"
 // Database client & schema
 import { db } from "@repo/db"
-import { todos, users } from "@repo/db/schema"
+import { users, workbenchEnvironments } from "@repo/db/schema"
 ```
 
 ## Deployment
