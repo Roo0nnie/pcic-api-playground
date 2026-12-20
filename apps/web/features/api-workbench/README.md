@@ -18,7 +18,7 @@ To pre-fill the first environment, set the `PCIC_WORKBENCH_*` variables in `apps
 features/api-workbench/
 ├── config/endpoints.json   # generated catalog (48 endpoints)
 ├── lib/                    # parsing, request building, cURL, CSV, proxy logic
-├── store/                  # saved state (localStorage) and in-memory drafts/responses
+├── store/                  # saved state (database + localStorage) and in-memory drafts/responses
 ├── components/             # UI
 └── server/require-admin.ts # admin check shared by the page and the proxy
 app/(site)/api-workbench/   # page + layout (session and admin guard)
@@ -77,7 +77,7 @@ short description
 
 A different guide file: `pnpm --filter @repo/web api:endpoints path/to/guide.md`.
 
-**Only for yourself.** Use **+** next to the endpoint search, or the copy icon on a built-in endpoint. Custom endpoints are saved in your browser.
+**Only for yourself.** Use **+** next to the endpoint search, or the copy icon on a built-in endpoint. Custom endpoints are saved in the database and shared with other administrators.
 
 ## Bearer token
 
@@ -100,5 +100,5 @@ The Base URL is resolved from the machine running the web app, so `http://127.0.
 
 - The proxy makes this server call any URL an administrator enters, including hosts on the server's own network. In production set `PCIC_WORKBENCH_ALLOWED_TARGETS` to the PCIC API origin(s) and the token service origin (`https://pcic-api.duckdns.org`).
 - `PCIC_WORKBENCH_API_KEY` is sent to the administrator's browser. Do not set them to credentials an administrator should not see.
-- API keys, tokens, presets and request bodies (which can hold farmers' personal data) are stored unencrypted in the browser's `localStorage`.
+- Environments, custom endpoints and presets are saved in the database; API keys and token overrides are encrypted there. The browser keeps an unencrypted copy in `localStorage`, including presets and request bodies, which can hold farmers' personal data.
 - Exports leave out API keys, tokens and header values unless you turn on "Include API keys, tokens and header values".
