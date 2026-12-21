@@ -40,8 +40,21 @@ interface SessionState {
 	cancel: (endpointId: string) => void
 }
 
+const routeKey = (e: Endpoint) => `${e.method} ${e.path}`
+
+/** True when `endpoint` is a custom endpoint that stands in for a built-in one. */
+export function isBuiltInPath(endpoint: Endpoint): boolean {
+	return Boolean(endpoint.custom) && builtIn.some(b => routeKey(b) === routeKey(endpoint))
+}
+
+/**
+ * Built-in endpoints are read-only, so editing one saves a custom copy. That copy
+ * replaces the built-in rather than sitting beside it; deleting the copy brings the
+ * built-in back.
+ */
 export function allEndpoints(custom: Endpoint[]): Endpoint[] {
-	return [...builtIn, ...custom]
+	const taken = new Set(custom.map(routeKey))
+	return [...builtIn.filter(e => !taken.has(routeKey(e))), ...custom]
 }
 
 export function findEndpoint(id: string, custom: Endpoint[]): Endpoint {
