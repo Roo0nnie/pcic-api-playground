@@ -37,7 +37,7 @@ import {
 	type Draft,
 } from "@/features/api-workbench/lib/request"
 import type { Endpoint, Environment, JsonValue } from "@/features/api-workbench/lib/types"
-import { useSession, type Mode } from "@/features/api-workbench/store/session"
+import { isBuiltInPath, useSession, type Mode } from "@/features/api-workbench/store/session"
 import { useWorkbench } from "@/features/api-workbench/store/workbench"
 
 export function RequestPanel({
@@ -60,6 +60,7 @@ export function RequestPanel({
 	const removeCustom = useWorkbench(s => s.removeCustomEndpoint)
 	const [maskSecrets, setMaskSecrets] = useState(true)
 	const [dialog, setDialog] = useState<"edit" | "copy" | null>(null)
+	const replacesBuiltIn = isBuiltInPath(endpoint)
 
 	const draft = stored ?? defaultDraft(endpoint)
 	const body = buildBody(endpoint, draft, region)
@@ -142,11 +143,14 @@ export function RequestPanel({
 							<Button
 								variant="ghost"
 								size="icon-sm"
-								aria-label="Delete endpoint"
-								title="Delete endpoint"
+								aria-label={replacesBuiltIn ? "Reset to built-in endpoint" : "Delete endpoint"}
+								title={replacesBuiltIn ? "Reset to built-in endpoint" : "Delete endpoint"}
 								onClick={() =>
-									window.confirm(`Delete ${endpoint.path} and its presets?`) &&
-									removeCustom(endpoint.id)
+									window.confirm(
+										replacesBuiltIn
+											? `Discard your changes to ${endpoint.path} and restore the built-in version? Its presets are deleted.`
+											: `Delete ${endpoint.path} and its presets?`
+									) && removeCustom(endpoint.id)
 								}
 							>
 								<Icon icon={Delete02Icon} />
